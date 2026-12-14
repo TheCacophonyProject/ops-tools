@@ -1,0 +1,15 @@
+[Unit]
+Description=Salt helper API (accept minion keys, fetch minion logs)
+After=network-online.target
+
+[Service]
+Type=simple
+User=root
+Group=root
+WorkingDirectory=/opt/ops-tools/salt/salt-helper
+ExecStart=gunicorn --bind 127.0.0.1:5000 salt-helper:app
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
